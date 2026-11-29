@@ -21,7 +21,7 @@ export function entryRows(entry) {
     const state = done ? `<span class="badge done">${icon.check}</span>` : x.done ? `<span class="muted">${x.done}/${x.sets}</span>` : '<span class="badge skip">Skipped</span>';
     return `<div class="ex-row static ${done ? '' : 'dim'}">
       ${pic(x.ex, 'sm')}
-      <span class="ex-txt"><b>${EX[x.ex]?.name ?? x.ex}</b><small>${x.done} of ${x.sets} ${x.sets === 1 ? 'set' : 'sets'}${x.secs ? ` · ${clock(x.secs)}` : ''}</small></span>
+      <span class="ex-txt"><b>${EX[x.ex]?.name ?? x.ex}</b><small>${Math.min(x.done, x.sets)} of ${x.sets} ${x.sets === 1 ? 'set' : 'sets'}${x.done > x.sets ? ` + ${x.done - x.sets} extra` : ''}${x.secs ? ` · ${clock(x.secs)}` : ''}</small></span>
       ${state}
     </div>`;
   }).join('');

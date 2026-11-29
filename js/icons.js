@@ -20,4 +20,5 @@ export const icon = {
   eye: I('<path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.8"/>'),
   trash: I('<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/>'),
   plus: I('<path d="M12 5v14M5 12h14"/>'),
+  repeat: I('<path d="M3.5 4.5V10H9"/><path d="M5 15a8 8 0 1 0 1.8-8.3L3.5 10"/>'),
 };

@@ -61,6 +61,7 @@ input { -webkit-user-select: text; user-select: text; }
 .link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); font-weight: 700; font-size: 15px; }
 .link .ic { width: 18px; height: 18px; }
 .link.danger { color: var(--red); }
+.link:disabled { opacity: 0.3; }
 .music-pill { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; font-weight: 800; font-size: 14px; color: var(--spotify); background: color-mix(in srgb, var(--spotify) 14%, #000); border: 1px solid color-mix(in srgb, var(--spotify) 45%, transparent); }
 .music-pill .ic { width: 18px; height: 18px; }
 
@@ -158,6 +159,9 @@ input { -webkit-user-select: text; user-select: text; }
 .coach { display: grid; align-content: center; gap: 2px; min-height: 44px; text-align: center; font-weight: 700; }
 .coach small { color: var(--muted); font-weight: 500; font-size: 13px; }
 .p-actions { margin-top: auto; display: grid; gap: 2px; }
+.transport { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.transport .link:first-child { justify-self: start; }
+.transport .link:last-child { justify-self: end; }
 .pause-veil { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, 0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .pause-box { display: grid; gap: 12px; justify-items: center; width: 100%; max-width: 400px; text-align: center; }
 .pause-box h2 { font-size: 26px; font-weight: 900; }

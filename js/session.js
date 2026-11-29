@@ -35,7 +35,7 @@ export const exElapsed = (i = S().i) => { const s = S(); return (s.times[i] + (i
 export const phaseLeft = () => { const s = S(); return s.phaseEnds ? Math.max(0, (s.phaseEnds - Date.now()) / 1000) : s.left != null ? s.left / 1000 : 0; };
 export function progress() {
   const s = S(), items = workout().items;
-  return { done: s.done.reduce((a, b) => a + b, 0), total: items.reduce((a, it) => a + it.sets, 0) };
+  return { done: items.reduce((a, it, i) => a + Math.min(s.done[i], it.sets), 0), total: items.reduce((a, it) => a + it.sets, 0) };
 }
 
 // ---- internals --------------------------------------------------------------
@@ -54,7 +54,11 @@ function flush(t = Date.now()) {
   s.anchor = s.pausedAt ? null : t;
 }
 
-function enter(i, leadIn = true) {
+// The set an exercise opens on: carry on where you left off, or start from
+// the top when it is already complete (which makes it a repeat).
+export const firstSet = (i) => (S().done[i] < item(i).sets ? S().done[i] + 1 : 1);
+
+function enter(i, { leadIn = true, restart = false } = {}) {
   const s = S();
   flush();
   s.i = i;
@@ -62,7 +66,7 @@ function enter(i, leadIn = true) {
   s.side = 1;
   s.skipped[i] = false;
   const it = item(i);
-  s.set = Math.min(s.done[i] + 1, it.sets);
+  s.set = restart ? 1 : firstSet(i);
   if (it.timed) setPhase(leadIn ? 'ready' : 'work', leadIn ? READY : it.n);
   else setPhase('work', 0);
 }
@@ -76,7 +80,7 @@ function nextIndex(i) {
 // After a rest: on to the next set, or the next exercise.
 function advance() {
   const s = S();
-  if (s.next !== s.i) enter(s.next, false);
+  if (s.next !== s.i) enter(s.next, { leadIn: false });
   else setPhase('work', item().timed ? item().n : 0);
 }
 
@@ -103,7 +107,7 @@ export function completeSet() {
     setPhase('switch', SWITCH);
     return emit('switch');
   }
-  s.done[s.i] = Math.max(s.done[s.i], s.set);
+  s.done[s.i] += 1; // sets done on a repeat count as extra work
   s.side = 1;
   if (s.set < it.sets) {
     s.set++;
@@ -114,7 +118,7 @@ export function completeSet() {
     if (n == null) return finish();
     s.next = n;
     const items = workout().items, k = items.filter((x, j) => s.done[j] >= x.sets).length;
-    s.msg = k === Math.ceil(items.length / 2) ? coach.half() : k === items.length - 2 ? coach.nearEnd() : coach.exDone(EX[it.ex].name);
+    s.msg = s.done[s.i] > it.sets ? coach.bonus() : k === Math.ceil(items.length / 2) ? coach.half() : k === items.length - 2 ? coach.nearEnd() : coach.exDone(EX[it.ex].name);
   }
   s.tip = coach.rest();
   if (it.rest > 0) setPhase('rest', it.rest); else advance();
@@ -176,6 +180,26 @@ export function jumpTo(i) {
   emit('jump');
 }
 
+// Go to the exercise before the one on screen.
+export function previous() {
+  const s = S();
+  if (s.pausedAt) resume();
+  const shown = s.phase === 'rest' ? s.next : s.i;
+  if (shown <= 0) return;
+  s.msg = `Back to ${EX[item(shown - 1).ex].name}. Take your time.`;
+  enter(shown - 1);
+  emit('jump');
+}
+
+// Start the current exercise (or the one just finished) again from set 1.
+export function repeat() {
+  const s = S();
+  if (s.pausedAt) resume();
+  s.msg = coach.again();
+  enter(s.i, { restart: true });
+  emit('jump');
+}
+
 export function pause() {
   const s = S();
   if (s.pausedAt) return;
@@ -206,7 +230,7 @@ export function finish(early = false) {
   const s = S(), w = workout(), t = Date.now();
   flush(t);
   const dur = Math.round(((s.pausedAt ?? t) - s.startedAt - s.pausedMs) / 1000);
-  const items = w.items.map((it, i) => ({ ex: it.ex, sets: it.sets, done: s.done[i], secs: Math.round(s.times[i] / 1000) }));
+  const items = w.items.map((it, i) => ({ ex: it.ex, block: it.block, sets: it.sets, n: it.n, timed: it.timed, sides: it.sides, done: s.done[i], secs: Math.round(s.times[i] / 1000) }));
   const entry = {
     id: s.startedAt, date: dayKey(new Date(s.startedAt)), dur,
     workoutId: w.id, level: w.level, name: w.name, focus: w.focus,

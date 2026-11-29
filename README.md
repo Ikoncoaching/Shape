@@ -7,7 +7,8 @@ and a sturdy chair.
 - **A full-body system**: every level has four workouts done in rotation
   (Push, Legs, Back & Core, Full Body), so each cycle trains everything.
 - **Two timers**: one for the whole workout and one for the exercise you are on,
-  plus hands-free countdowns for holds and rests.
+  plus hands-free countdowns for holds and rests. Skip an exercise, repeat it,
+  or go back to the previous one at any time.
 - **Tracking**: a checklist of what you have done during the workout, and a
   calendar of the days you trained with a full record of each session.
 - **Pictures and animations**: every one of the 54 exercises has a picture and a

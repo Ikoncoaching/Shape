@@ -31,11 +31,13 @@ export function render() {
   const w = workout(), cur = item(), resting = s.phase === 'rest';
   const shown = resting ? s.next : s.i; // while resting, preview what is coming
   const it = item(shown), ex = EX[it.ex];
+  const set = resting && s.next !== s.i ? session.firstSet(shown) : s.set;
+  const again = s.done[shown] >= set; // this set goes beyond what is already logged as planned work
   const label = { ready: 'Get ready', switch: 'Switch sides', rest: 'Rest', work: cur.timed ? (EX[cur.ex].type === 'hold' ? 'Hold' : 'Go') : 'This exercise' }[s.phase];
-  const eyebrow = resting ? (s.next !== s.i ? 'Up next' : 'Next set') : `${it.block} · ${shown + 1} of ${w.items.length}`;
+  const eyebrow = (resting ? (s.next !== s.i ? 'Up next' : 'Next set') : `${it.block} · ${shown + 1} of ${w.items.length}`) + (again ? ' · Repeat' : '');
   const side = cur.timed && cur.sides === 2 && !resting ? ` · ${s.side === 1 ? 'first side' : 'second side'}` : '';
   const showExClock = s.phaseLen > 0 && !(resting && s.next !== s.i);
-  const segs = w.items.map((x, i) => `<i class="${i === shown ? 'cur' : ''} ${s.skipped[i] ? 'skip' : ''}" style="--p:${s.done[i] / x.sets}"></i>`).join('');
+  const segs = w.items.map((x, i) => `<i class="${i === shown ? 'cur' : ''} ${s.skipped[i] ? 'skip' : ''}" style="--p:${Math.min(1, s.done[i] / x.sets)}"></i>`).join('');
 
   return `
   <div class="player ${s.phase} ${s.pausedAt ? 'paused' : ''}" ${tint(FOCUS[w.focus].color)}>
@@ -54,7 +56,7 @@ export function render() {
     <div class="p-title">
       <p class="eyebrow">${eyebrow}</p>
       <h1>${ex.name}</h1>
-      <p class="p-set">${setLine(it, s.set)}${side}</p>
+      <p class="p-set">${setLine(it, set)}${side}</p>
     </div>
 
     <div class="dial ${s.phaseLen > 0 ? 'count' : 'up'}">
@@ -73,7 +75,11 @@ export function render() {
 
     <div class="p-actions">
       ${buttons(s, cur)}
-      <div class="row between"><button class="link" data-action="how">${icon.eye} How to do it</button><button class="link" data-action="skip-ex">Skip exercise ${icon.right}</button></div>
+      <div class="transport">
+        <button class="link" data-action="prev-ex" ${shown === 0 ? 'disabled' : ''}>${icon.left} Previous</button>
+        <button class="link" data-action="repeat-ex">${icon.repeat} Repeat</button>
+        <button class="link" data-action="skip-ex">Skip ${icon.right}</button>
+      </div>
     </div>
 
     ${s.pausedAt ? `<div class="pause-veil">
@@ -117,7 +123,7 @@ function checklist() {
     const state = done ? `<span class="badge done">${icon.check}</span>` : s.skipped[i] ? '<span class="badge skip">Skipped</span>' : i === s.i ? '<span class="badge next">Now</span>' : `<span class="muted">${s.done[i]}/${it.sets}</span>`;
     return `${head}<button class="ex-row ${done ? 'is-done' : ''} ${i === s.i ? 'is-cur' : ''}" data-action="jump" data-i="${i}">
       ${pic(it.ex, 'sm')}
-      <span class="ex-txt"><b>${EX[it.ex].name}</b><small>${it.sets > 1 ? `${it.sets} sets × ` : ''}${targetLabel(it)}${secs >= 1 ? ` · ${clock(secs)}` : ''}</small></span>
+      <span class="ex-txt"><b>${EX[it.ex].name}</b><small>${it.sets > 1 ? `${it.sets} sets × ` : ''}${targetLabel(it)}${s.done[i] > it.sets ? ` · +${s.done[i] - it.sets} extra` : ''}${secs >= 1 ? ` · ${clock(secs)}` : ''}</small></span>
       ${state}
     </button>`;
   }).join('');
@@ -153,6 +159,8 @@ export const actions = {
   'skip-phase': () => session.skipPhase(),
   'add-rest': () => session.addRest(15),
   'skip-ex': () => session.skipExercise(),
+  'prev-ex': () => session.previous(),
+  'repeat-ex': () => session.repeat(),
   pause: () => session.pause(),
   resume: () => session.resume(),
   end: () => session.finish(true),

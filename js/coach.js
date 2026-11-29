@@ -43,6 +43,8 @@ const LAST_SET = ['Last set of this one. Make it your best.', 'Final set. Leave 
 const EX_DONE = ['done. Moving on.', 'finished. Nice work.', 'in the bank.', 'complete. On to the next.'];
 const HALF = ['Halfway there. You are doing great.', 'Half done. The second half is where it counts.', 'Over the hump. Keep going.'];
 const NEAR_END = ['Almost there. Stay with it.', 'The finish line is in sight.', 'Nearly done. Finish like you started.'];
+const BONUS = ['Extra work banked. That is how you get ahead.', 'Bonus round done. Be proud of that.', 'You went again. That is the difference.'];
+const AGAIN = ['Going again. Love that.', "Running it back. Make this one count.", 'One more round. You have got this.'];
 const HOLD = ['Hold steady. Breathe.', 'Stay tight. You are stronger than this timer.', 'Eyes forward. Keep breathing.'];
 
 export const coach = {
@@ -54,6 +56,8 @@ export const coach = {
   half: () => pick(HALF),
   nearEnd: () => pick(NEAR_END),
   hold: () => pick(HOLD),
+  bonus: () => pick(BONUS),
+  again: () => pick(AGAIN),
 };
 
 // Headline + line for the finish screen. Call after the workout is saved.
