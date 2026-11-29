@@ -15,7 +15,7 @@
   // Open /dev/poses.html?cat=push (or legs, back, core, cardio, mobility).
   import { EXERCISES } from '../js/data/exercises.js';
   import { figureSVG } from '../js/figure.js';
-  const colors = { push: '#ff2e88', legs: '#c6ff00', back: '#00e5ff', core: '#ff9100', cardio: '#b388ff', mobility: '#ffe600' };
+  const colors = { push: '#ff9100', legs: '#c6ff00', back: '#00e5ff', core: '#4d8dff', cardio: '#b388ff', mobility: '#ffe600' };
   const cat = new URLSearchParams(location.search).get('cat');
   document.getElementById('out').innerHTML = EXERCISES.filter((e) => !cat || e.cat === cat).map((e) =>
     `<div class="row" style="--c:${colors[e.cat]}"><b>${e.id}</b>` +

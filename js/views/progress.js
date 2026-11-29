@@ -69,7 +69,7 @@ export function render() {
     <div class="tile" ${tint('lime')}><b>${t.workouts}</b><small>Workouts</small></div>
     <div class="tile" ${tint('cyan')}><b>${wk}<span>/${db.goal}</span></b><small>This week</small></div>
     <div class="tile" ${tint('orange')}><b>${streak}</b><small>Week streak</small></div>
-    <div class="tile" ${tint('pink')}><b>${t.secs ? longTime(t.secs) : '0 min'}</b><small>Time trained</small></div>
+    <div class="tile" ${tint('violet')}><b>${t.secs ? longTime(t.secs) : '0 min'}</b><small>Time trained</small></div>
   </div>
   ${calendar()}
   <h3 class="sec">History</h3>

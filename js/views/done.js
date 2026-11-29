@@ -32,7 +32,7 @@ export const entryStats = (entry) => ({
   sets: entry.items.reduce((a, x) => a + x.done, 0),
 });
 
-const COLORS = ['pink', 'lime', 'cyan', 'orange', 'violet', 'yellow'];
+const COLORS = ['blue', 'lime', 'cyan', 'orange', 'violet', 'yellow'];
 const confetti = () => Array.from({ length: 28 }, (_, i) =>
   `<i style="left:${(i * 37) % 100}%;--c:var(--${COLORS[i % COLORS.length]});animation-delay:${(i % 7) * 0.12}s;animation-duration:${2.2 + (i % 5) * 0.35}s"></i>`).join('');
 

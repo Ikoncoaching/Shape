@@ -16,13 +16,13 @@ export const LEVELS = [
 ];
 
 export const FOCUS = {
-  push: { name: 'Push', color: 'pink', areas: 'Chest · Shoulders · Triceps' },
+  push: { name: 'Push', color: 'orange', areas: 'Chest · Shoulders · Triceps' },
   legs: { name: 'Legs', color: 'lime', areas: 'Quads · Glutes · Hamstrings · Calves' },
   pull: { name: 'Back & Core', color: 'cyan', areas: 'Back · Abs · Obliques' },
   full: { name: 'Full Body', color: 'violet', areas: 'Everything · Conditioning' },
 };
 
-export const CAT_COLOR = { push: 'pink', legs: 'lime', back: 'cyan', core: 'orange', cardio: 'violet', mobility: 'yellow' };
+export const CAT_COLOR = { push: 'orange', legs: 'lime', back: 'cyan', core: 'blue', cardio: 'violet', mobility: 'yellow' };
 export const CAT_NAME = { push: 'Push', legs: 'Legs', back: 'Back', core: 'Core', cardio: 'Cardio', mobility: 'Warm-up & stretch' };
 
 const W = (id, focus, name, hero, warm, main, cool) => ({ id, focus, name, hero, blocks: [['Warm-up', warm], ['Main set', main], ['Cool-down', cool]] });

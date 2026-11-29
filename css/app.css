@@ -1,8 +1,8 @@
 /* Shape — black canvas, bright accents. */
 :root {
   --bg: #000; --panel: #0d0d11; --panel2: #17171d; --line: #272730; --text: #fff; --muted: #9b9bab;
-  --lime: #c6ff00; --pink: #ff2e88; --cyan: #00e5ff; --orange: #ff9100; --violet: #b388ff; --yellow: #ffe600;
-  --spotify: #1ed760; --red: #ff5252;
+  --lime: #c6ff00; --cyan: #00e5ff; --blue: #4d8dff; --orange: #ff9100; --violet: #b388ff; --yellow: #ffe600;
+  --spotify: #1ed760; --red: #ff453a;
   --c: var(--lime); /* the accent of whatever is on screen */
   --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
   --gut-l: max(16px, env(safe-area-inset-left, 0px)); --gut-r: max(16px, env(safe-area-inset-right, 0px));
@@ -26,7 +26,7 @@ input { -webkit-user-select: text; user-select: text; }
 
 /* ---- type & helpers ---- */
 .top { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
-.brand { font-weight: 900; font-size: 19px; letter-spacing: 0.34em; background: linear-gradient(90deg, var(--lime), var(--cyan) 55%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand { font-weight: 900; font-size: 19px; letter-spacing: 0.34em; background: linear-gradient(90deg, var(--lime), var(--cyan) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .title, .hello h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
 .hello { margin-top: 6px; }
 .hello p { color: var(--muted); margin-top: 6px; }
