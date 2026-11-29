@@ -44,9 +44,9 @@ export function render() {
   }
   const { entry, msg } = summary, st = entryStats(entry), wk = weekCount();
   return `
-  <div class="done" ${tint(FOCUS[entry.focus].color)}>
+  <div class="finish" ${tint(FOCUS[entry.focus].color)}>
     ${entry.partial ? '' : `<div class="confetti" aria-hidden="true">${confetti()}</div>`}
-    <div class="done-badge">${icon.check}</div>
+    <div class="finish-badge">${icon.check}</div>
     <h1>${msg.title}</h1>
     <p class="lead">${msg.line}</p>
     <p class="muted">${entry.name}</p>

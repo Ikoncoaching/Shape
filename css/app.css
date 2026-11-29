@@ -183,10 +183,10 @@ input { -webkit-user-select: text; user-select: text; }
 .tipbox b { display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); }
 
 /* ---- finish screen ---- */
-.done { position: relative; padding-top: 20px; text-align: center; }
-.done-badge { display: grid; place-items: center; width: 84px; height: 84px; margin: 12px auto 16px; border-radius: 50%; background: var(--c); color: #000; box-shadow: 0 0 60px color-mix(in srgb, var(--c) 60%, transparent); animation: pop 0.5s ease-out; }
-.done-badge .ic { width: 44px; height: 44px; stroke-width: 3; }
-.done h1 { font-size: 36px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.finish { position: relative; padding-top: 20px; text-align: center; }
+.finish-badge { display: grid; place-items: center; width: 84px; height: 84px; margin: 12px auto 16px; border-radius: 50%; background: var(--c); color: #000; box-shadow: 0 0 60px color-mix(in srgb, var(--c) 60%, transparent); animation: pop 0.5s ease-out; }
+.finish-badge .ic { width: 44px; height: 44px; stroke-width: 3; }
+.finish h1 { font-size: 36px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
 .lead { max-width: 30ch; margin: 8px auto 6px; font-size: 17px; }
 .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
 .stats3 div, .tile { display: grid; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
@@ -195,7 +195,7 @@ input { -webkit-user-select: text; user-select: text; }
 .stats3 small, .tile small { color: var(--muted); font-size: 13px; font-weight: 700; }
 .weekline { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--muted); font-weight: 700; font-size: 14px; }
 .weekline .ic { width: 16px; height: 16px; }
-.done .sec, .done .list { text-align: left; }
+.finish .sec, .finish .list { text-align: left; }
 .confetti { position: fixed; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
 .confetti i { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; background: var(--c); opacity: 0; animation: fall 2.6s ease-in forwards; }
 @keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0.9; transform: translateY(105dvh) rotate(540deg); } }
