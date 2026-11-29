@@ -2,11 +2,13 @@
 
 import { db, weekCount } from '../store.js';
 import { EX } from '../data/exercises.js';
-import { FOCUS } from '../data/programs.js';
+import { FOCUS, WORKOUTS } from '../data/programs.js';
 import { finishMessage } from '../coach.js';
 import { icon } from '../icons.js';
-import { clock } from '../ui.js';
+import { clock, sheet, closeSheets, toast } from '../ui.js';
 import { pic, tint } from './common.js';
+import { itemLabel } from './workout.js';
+import * as session from '../session.js';
 
 let summary = null; // { entry, msg }
 
@@ -56,9 +58,48 @@ export function render() {
       <div><b>${st.sets}</b><small>Sets</small></div>
     </div>
     <p class="weekline">${icon.calendar} ${wk} of ${db.goal} workouts this week</p>
+    ${WORKOUTS[entry.workoutId] ? `<div class="again-box">
+      <button class="btn ghost wide" data-action="go-again">${icon.repeat} Go again</button>
+      <p class="muted small">Repeat the whole workout or just one exercise.</p>
+    </div>` : ''}
     <h3 class="sec">What you did</h3>
     <div class="list">${entryRows(entry)}</div>
     <div class="cta-space"></div>
     <div class="sticky-cta"><button class="btn primary wide" data-nav="#train">Done</button></div>
   </div>`;
 }
+
+// "Go again": the whole workout as a new session, or one exercise added to the
+// workout that was just saved.
+function openAgain() {
+  const { entry } = summary, w = WORKOUTS[entry.workoutId];
+  let block = '';
+  const rows = session.canReopen(entry) ? w.items.map((it, i) => {
+    const head = it.block !== block ? `<h3 class="sec">${(block = it.block)}</h3>` : '';
+    return `${head}<button class="ex-row" data-action="again-ex" data-i="${i}">
+      ${pic(it.ex, 'sm')}
+      <span class="ex-txt"><b>${EX[it.ex].name}</b><small>${itemLabel(it)}</small></span>
+      <span class="chev">${icon.repeat}</span>
+    </button>`;
+  }).join('') : '';
+  sheet(`<div class="checklist">
+    <div class="row between"><h2>Go again</h2><button class="icon-btn" data-close aria-label="Close">${icon.x}</button></div>
+    <p class="muted">${rows ? 'Pick what to repeat. One exercise is added to the workout you just finished.' : 'Start this workout again from the top.'}</p>
+    <button class="ex-row tall" ${tint(FOCUS[w.focus].color)} data-action="start-workout" data-id="${w.id}">
+      <span class="daybox">${icon.repeat}</span>
+      <span class="ex-txt"><b>The whole workout</b><small>From the top · about ${w.mins} min</small></span>
+      <span class="chev">${icon.right}</span>
+    </button>
+    ${rows}
+  </div>`);
+}
+
+export const actions = {
+  'go-again': () => openAgain(),
+  'again-ex'(el) {
+    closeSheets();
+    if (db.session) toast('You already have a workout in progress.');
+    else session.reopen(summary.entry, +el.dataset.i);
+    location.hash = '#play';
+  },
+};

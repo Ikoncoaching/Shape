@@ -236,10 +236,37 @@ export function finish(early = false) {
     workoutId: w.id, level: w.level, name: w.name, focus: w.focus,
     partial: early && items.some((x) => x.done < x.sets), items,
   };
+  if (s.reopened) entry.reopened = s.reopened;
   const didSomething = items.some((x) => x.done > 0);
   db.session = null;
-  if (didSomething) db.history.push(entry);
+  if (didSomething) {
+    // A reopened workout replaces its earlier record instead of adding a second one.
+    const at = db.history.findIndex((h) => h.id === entry.id);
+    if (at >= 0) db.history[at] = entry; else db.history.push(entry);
+  }
   emit('finish', didSomething ? entry : null);
+}
+
+// A saved workout can be reopened on the day it was done, as long as it still
+// matches the programme it came from.
+export function canReopen(entry) {
+  const w = WORKOUTS[entry.workoutId];
+  return !!w && entry.date === dayKey() && entry.items.length === w.items.length && entry.items.every((x, i) => x.ex === w.items[i].ex);
+}
+
+// Reopen a saved workout at exercise i, to do more of it. The workout clock
+// carries on from where it stopped, and its record stays in the history until
+// the reopened session is finished (so discarding loses nothing).
+export function reopen(entry, i) {
+  const w = WORKOUTS[entry.workoutId], t = Date.now();
+  db.session = {
+    workoutId: w.id, startedAt: entry.id, pausedAt: null, pausedMs: t - entry.id - entry.dur * 1000,
+    i, next: i, set: 1, side: 1, phase: 'work', phaseLen: 0, phaseEnds: null, left: null,
+    done: entry.items.map((x) => x.done), skipped: w.items.map(() => false), times: entry.items.map((x) => (x.secs || 0) * 1000),
+    anchor: t, msg: coach.again(), tip: '', reopened: (entry.reopened || 0) + 1,
+  };
+  enter(i);
+  emit('start');
 }
 
 export function discard() {

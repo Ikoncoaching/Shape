@@ -8,7 +8,8 @@ and a sturdy chair.
   (Push, Legs, Back & Core, Full Body), so each cycle trains everything.
 - **Two timers**: one for the whole workout and one for the exercise you are on,
   plus hands-free countdowns for holds and rests. Skip an exercise, repeat it,
-  or go back to the previous one at any time.
+  or go back to the previous one at any time, and go again from the finish
+  screen on the whole workout or a single exercise.
 - **Tracking**: a checklist of what you have done during the workout, and a
   calendar of the days you trained.
 - **Training report**: every day you trained over the last 7 or 30 days or all

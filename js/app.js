@@ -80,7 +80,7 @@ const globalActions = {
   },
 };
 
-const actions = Object.assign({}, home.actions, workout.actions, player.actions, progress.actions, report.actions, settings.actions, globalActions);
+const actions = Object.assign({}, home.actions, workout.actions, player.actions, done.actions, progress.actions, report.actions, settings.actions, globalActions);
 const changes = Object.assign({}, settings.changes);
 
 document.addEventListener('click', (e) => {

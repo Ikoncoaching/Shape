@@ -66,6 +66,9 @@ export function finishMessage(entry) {
   if (entry.partial) {
     return { title: 'Good work', line: 'Not every session goes to plan. You moved today, and that counts.' };
   }
+  if (entry.reopened) {
+    return { title: pick(['Even better!', 'Extra credit!', 'You went again!']), line: 'You came back for more. That is what progress looks like.' };
+  }
   if (t.workouts === 1) return { title: 'First one done!', line: 'This is where it starts. Come back in a day or two and do it again.' };
   if (wk === db.goal) {
     return { title: 'Weekly goal hit!', line: streak > 1 ? `That is ${streak} weeks in a row. Consistency is your superpower.` : `${wk} workouts this week. That is a proper week of training.` };
