@@ -1,0 +1,14 @@
+/* Animated exercise figures (see js/figure.js) */
+.fig { display: block; width: 100%; height: auto; color: var(--c, #c6ff00); overflow: hidden; }
+.fig path, .fig circle { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.fig .far { stroke-width: 8.5; opacity: 0.42; }
+.fig.front .far { opacity: 1; }
+.fig .torso { stroke-width: 12.5; }
+.fig .head { fill: currentColor; stroke: none; }
+.fig .near { stroke-width: 8.5; stroke: color-mix(in srgb, currentColor 70%, white); }
+.fig.front .near { stroke: currentColor; }
+.fig .glow { stroke-width: 24; opacity: 0.12; }
+.fig .ghost { opacity: 0.2; }
+.fig .props path, .fig .props rect { stroke: #3d3d45; stroke-width: 3; }
+.fig .props .wallfill { fill: #15151a; stroke: none; }
+.fig .props .post { fill: #15151a; }

@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pose sheet</title>
+<link rel="stylesheet" href="../css/figure.css">
+<style>
+  body { background: #000; color: #ddd; font: 12px system-ui; margin: 8px; }
+  .row { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #222; }
+  .row b { width: 110px; flex: none; }
+  .cell { width: 200px; flex: none; position: relative; }
+  .cell i { position: absolute; left: 4px; top: 2px; color: #777; }
+</style>
+<div id="out"></div>
+<script type="module">
+  // Developer contact sheet: every keyframe of every exercise, for checking poses.
+  // Open /dev/poses.html?cat=push (or legs, back, core, cardio, mobility).
+  import { EXERCISES } from '../js/data/exercises.js';
+  import { figureSVG } from '../js/figure.js';
+  const colors = { push: '#ff2e88', legs: '#c6ff00', back: '#00e5ff', core: '#ff9100', cardio: '#b388ff', mobility: '#ffe600' };
+  const cat = new URLSearchParams(location.search).get('cat');
+  document.getElementById('out').innerHTML = EXERCISES.filter((e) => !cat || e.cat === cat).map((e) =>
+    `<div class="row" style="--c:${colors[e.cat]}"><b>${e.id}</b>` +
+    e.anim.f.map((_, i) => `<div class="cell"><i>${i}</i>${figureSVG(e.anim, { frame: i, ghost: false })}</div>`).join('') +
+    `<div class="cell"><i>thumb</i>${figureSVG(e.anim)}</div></div>`).join('');
+</script>
