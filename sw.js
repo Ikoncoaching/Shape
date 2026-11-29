@@ -2,14 +2,14 @@
 // Files are served from the cache straight away and refreshed in the
 // background, so an update shows up the second time the app is opened.
 // Bump VERSION when files are added or removed.
-const VERSION = 'shape-v3';
+const VERSION = 'shape-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/figure.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'js/app.js', 'js/coach.js', 'js/device.js', 'js/figure.js', 'js/icons.js', 'js/session.js', 'js/store.js', 'js/ui.js',
   'js/data/back.js', 'js/data/cardio.js', 'js/data/core.js', 'js/data/exercises.js', 'js/data/kit.js', 'js/data/legs.js', 'js/data/programs.js', 'js/data/push.js',
-  'js/views/common.js', 'js/views/done.js', 'js/views/home.js', 'js/views/library.js', 'js/views/player.js', 'js/views/progress.js', 'js/views/settings.js', 'js/views/workout.js',
+  'js/views/common.js', 'js/views/done.js', 'js/views/home.js', 'js/views/library.js', 'js/views/player.js', 'js/views/progress.js', 'js/views/report.js', 'js/views/settings.js', 'js/views/workout.js',
 ];
 
 self.addEventListener('install', (e) => {

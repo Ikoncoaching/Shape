@@ -1,6 +1,6 @@
 // store.js — everything the app remembers lives in localStorage on the phone.
 
-import { PROGRAMS } from './data/programs.js';
+import { PROGRAMS, WORKOUTS } from './data/programs.js';
 
 const KEY = 'shape.v1';
 
@@ -94,6 +94,24 @@ export function rotation(level = data.level) {
   const last = [...data.history].reverse().find((h) => h.level === level && !h.partial);
   const i = last ? list.findIndex((w) => w.id === last.workoutId) : -1;
   return { list, doneThisWeek, next: list[(i + 1) % list.length] };
+}
+
+// What one exercise in a saved workout was meant to be (reps or seconds, sides,
+// which block). Newer records carry it; older ones fall back to the programme.
+export function planned(entry, idx) {
+  const x = entry.items[idx];
+  if (x.n != null) return x;
+  const it = WORKOUTS[entry.workoutId]?.items[idx];
+  return it && it.ex === x.ex ? { ...x, block: it.block, n: it.n, timed: it.timed, sides: it.sides } : x;
+}
+
+// Every time an exercise was actually done, oldest first.
+export function exerciseLog(exId) {
+  const out = [];
+  for (const entry of data.history) {
+    entry.items.forEach((x, idx) => { if (x.ex === exId && x.done > 0) out.push({ entry, idx, x }); });
+  }
+  return out;
 }
 
 // Focus areas (push / legs / pull / full) trained this week, across all levels.

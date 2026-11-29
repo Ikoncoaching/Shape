@@ -12,6 +12,7 @@ import * as workout from './views/workout.js';
 import * as player from './views/player.js';
 import * as done from './views/done.js';
 import * as progress from './views/progress.js';
+import * as report from './views/report.js';
 import * as library from './views/library.js';
 import * as settings from './views/settings.js';
 
@@ -20,6 +21,8 @@ const ROUTES = [
   { re: /^#play$/, view: player },
   { re: /^#done$/, view: done },
   { re: /^#progress$/, view: progress, tab: 'progress' },
+  { re: /^#report$/, view: report, tab: 'progress' },
+  { re: /^#day-(\d{4}-\d{2}-\d{2})$/, view: report.day, params: (m) => ({ date: m[1] }), tab: 'progress' },
   { re: /^#moves$/, view: library, tab: 'moves' },
   { re: /^#prefs$/, view: settings, tab: 'prefs' },
   { re: /^.*$/, view: home, tab: 'train' },
@@ -53,6 +56,11 @@ function show() {
 
 // Actions that are not tied to one screen.
 const globalActions = {
+  // Back to wherever you came from, or to a sensible parent if this was the first screen.
+  back(el) {
+    if (history.length > 1) history.back();
+    else location.hash = el.dataset.fallback || '#train';
+  },
   // The Music link is a real <a href="spotify:…">, so the tap itself opens the
   // app. We only watch for the case where nothing happened.
   music(el) {
@@ -72,7 +80,7 @@ const globalActions = {
   },
 };
 
-const actions = Object.assign({}, home.actions, workout.actions, player.actions, progress.actions, settings.actions, globalActions);
+const actions = Object.assign({}, home.actions, workout.actions, player.actions, progress.actions, report.actions, settings.actions, globalActions);
 const changes = Object.assign({}, settings.changes);
 
 document.addEventListener('click', (e) => {

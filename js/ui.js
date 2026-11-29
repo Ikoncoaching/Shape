@@ -16,8 +16,20 @@ export function clock(totalSecs) {
 // 3725 → "1 h 2 min"
 export function longTime(totalSecs) {
   const m = Math.round(totalSecs / 60);
-  return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+  if (m < 60) return `${m} min`;
+  return m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${Math.floor(m / 60)} h`;
 }
+
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+// '2026-11-26' → { d: 26, month: 'November', weekday: 'Thursday', … }
+export function dateParts(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return { y, m, d, month: MONTHS[m - 1], weekday: WEEKDAYS[new Date(y, m - 1, d).getDay()] };
+}
+// '2026-11-26' → 'Thu 26 Nov'
+export const shortDate = (key) => { const p = dateParts(key); return `${p.weekday.slice(0, 3)} ${p.d} ${p.month.slice(0, 3)}`; };
 
 // Bottom sheet. Returns a close() function. `onClose` runs once when it shuts.
 export function sheet(html, { onClose, cls = '' } = {}) {

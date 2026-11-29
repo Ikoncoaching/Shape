@@ -10,7 +10,10 @@ and a sturdy chair.
   plus hands-free countdowns for holds and rests. Skip an exercise, repeat it,
   or go back to the previous one at any time.
 - **Tracking**: a checklist of what you have done during the workout, and a
-  calendar of the days you trained with a full record of each session.
+  calendar of the days you trained.
+- **Training report**: every day you trained over the last 7 or 30 days or all
+  time, what you did on each day, and the detail of every exercise (planned,
+  done, time spent, and its history).
 - **Pictures and animations**: every one of the 54 exercises has a picture and a
   "Watch how" view with a looping animation and coaching points.
 - **Spotify**: a Music button opens your playlist in the Spotify app, which keeps
