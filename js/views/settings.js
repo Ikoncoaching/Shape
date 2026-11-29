@@ -2,7 +2,7 @@
 
 import { db, save, replaceAll, reset, dayKey } from '../store.js';
 import { parseSpotify } from '../device.js';
-import { esc, toast } from '../ui.js';
+import { esc, toast, ask } from '../ui.js';
 import { musicLink } from './common.js';
 
 const toggle = (key, title, text) => `
@@ -19,7 +19,7 @@ function spotifyState() {
 }
 
 export function render() {
-  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone || window.self !== window.top;
   return `
   <header class="top"><h1 class="title">Settings</h1></header>
   ${installed ? '' : `<section class="card note"><b>Put Shape on your Home Screen</b>
@@ -81,8 +81,8 @@ export const actions = {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   },
-  reset() {
-    if (!confirm('Erase your whole workout history and settings? This cannot be undone.')) return;
+  async reset() {
+    if (!(await ask('Erase everything?', 'Your whole workout history and your settings will be deleted. This cannot be undone.', 'Erase all data', { danger: true }))) return;
     reset();
     toast('All data erased.');
     return 'render';
@@ -96,7 +96,7 @@ export const changes = {
     try {
       const next = JSON.parse(await file.text());
       if (!next || !Array.isArray(next.history)) throw new Error('not a backup');
-      if (db.history.length && !confirm(`Replace your current history with this backup of ${next.history.length} workouts?`)) return;
+      if (db.history.length && !(await ask('Restore this backup?', `It holds ${next.history.length} workouts and will replace the history on this phone.`, 'Replace my history'))) return;
       replaceAll({ ...next, session: null });
       toast('Backup restored.');
       return 'render';

@@ -7,6 +7,7 @@ import { exRow, tint, musicLink } from './common.js';
 import { EX } from '../data/exercises.js';
 import * as session from '../session.js';
 import { unlockSound } from '../device.js';
+import { ask } from '../ui.js';
 
 const GEAR = { chair: 'a sturdy chair', wall: 'a wall', post: 'a door frame' };
 function gear(w) {
@@ -28,7 +29,7 @@ export function render({ id }) {
   }
   const resuming = db.session?.workoutId === id;
   return `
-  <header class="top"><button class="icon-btn" data-nav="#/" aria-label="Back">${icon.left}</button><span class="muted">${LEVELS.find((l) => l.id === w.level).name}</span>${musicLink()}</header>
+  <header class="top"><button class="icon-btn" data-nav="#train" aria-label="Back">${icon.left}</button><span class="muted">${LEVELS.find((l) => l.id === w.level).name}</span>${musicLink()}</header>
   <section class="w-head" ${tint(f.color)}>
     <p class="eyebrow">${f.name}</p>
     <h1>${w.name}</h1>
@@ -44,14 +45,14 @@ export function render({ id }) {
 }
 
 export const actions = {
-  'start-workout'(el) {
+  async 'start-workout'(el) {
     const id = el.dataset.id;
     if (db.session && db.session.workoutId !== id) {
-      if (!confirm('You have another workout in progress. Save what you did and start this one instead?')) return;
+      if (!(await ask('Switch workouts?', 'You have another workout in progress. What you did there will be saved to your history.', 'Save it and start this one'))) return;
       session.finish(true);
     }
     unlockSound();
     if (db.session?.workoutId !== id) session.start(id);
-    location.hash = '#/play';
+    location.hash = '#play';
   },
 };

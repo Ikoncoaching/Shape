@@ -41,6 +41,21 @@ export function sheet(html, { onClose, cls = '' } = {}) {
   return close;
 }
 
+// In-app yes/no question. Resolves true only when the action button is tapped.
+export function ask(title, text, okLabel, { danger = false } = {}) {
+  return new Promise((resolve) => {
+    let answer = false;
+    const close = sheet(
+      `<h2>${title}</h2><p class="muted">${text}</p>
+       <button class="btn ${danger ? 'danger' : 'primary'} wide" data-answer>${okLabel}</button>
+       <button class="btn ghost wide" data-close>Cancel</button>`,
+      { onClose: () => resolve(answer) },
+    );
+    const wraps = $$('.sheet-wrap');
+    $('[data-answer]', wraps[wraps.length - 1]).addEventListener('click', () => { answer = true; close(); });
+  });
+}
+
 export const closeSheets = () => $$('.sheet-wrap').forEach((w) => w.close());
 
 let toastTimer;

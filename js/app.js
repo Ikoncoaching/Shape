@@ -4,7 +4,7 @@ import { db, save } from './store.js';
 import * as session from './session.js';
 import { watchSpotifyLaunch, spotifyTarget, unlockSound } from './device.js';
 import { WORKOUTS } from './data/programs.js';
-import { sheet, closeSheets, toast, $ } from './ui.js';
+import { sheet, closeSheets, toast, ask, $ } from './ui.js';
 import { icon } from './icons.js';
 import { openHowTo } from './views/common.js';
 import * as home from './views/home.js';
@@ -16,27 +16,27 @@ import * as library from './views/library.js';
 import * as settings from './views/settings.js';
 
 const ROUTES = [
-  { re: /^#\/w\/([\w-]+)$/, view: workout, params: (m) => ({ id: m[1] }) },
-  { re: /^#\/play$/, view: player },
-  { re: /^#\/done$/, view: done },
-  { re: /^#\/progress$/, view: progress, tab: 'progress' },
-  { re: /^#\/moves$/, view: library, tab: 'moves' },
-  { re: /^#\/settings$/, view: settings, tab: 'settings' },
+  { re: /^#w-([\w-]+)$/, view: workout, params: (m) => ({ id: m[1] }) },
+  { re: /^#play$/, view: player },
+  { re: /^#done$/, view: done },
+  { re: /^#progress$/, view: progress, tab: 'progress' },
+  { re: /^#moves$/, view: library, tab: 'moves' },
+  { re: /^#prefs$/, view: settings, tab: 'prefs' },
   { re: /^.*$/, view: home, tab: 'train' },
 ];
 
 const TABS = [
-  ['train', '#/', 'Train', icon.bolt],
-  ['progress', '#/progress', 'Progress', icon.calendar],
-  ['moves', '#/moves', 'Moves', icon.grid],
-  ['settings', '#/settings', 'Settings', icon.sliders],
+  ['train', '#train', 'Train', icon.bolt],
+  ['progress', '#progress', 'Progress', icon.calendar],
+  ['moves', '#moves', 'Moves', icon.grid],
+  ['prefs', '#prefs', 'Settings', icon.sliders],
 ];
 
 const app = $('#app'), tabbar = $('#tabbar');
 let cleanup = null, shownHash = null;
 
 function show() {
-  const hash = location.hash || '#/';
+  const hash = location.hash || '#train';
   const route = ROUTES.find((r) => r.re.test(hash));
   const params = route.params ? route.params(route.re.exec(hash)) : {};
   cleanup?.();
@@ -64,8 +64,8 @@ const globalActions = {
         <button class="btn ghost wide" data-close>Close</button>`);
     });
   },
-  'end-session'() {
-    if (!confirm('End this workout now? What you have done so far will be saved.')) return;
+  async 'end-session'() {
+    if (!(await ask('End this workout?', 'What you have done so far will be saved to your history.', 'End and save'))) return;
     session.finish(true);
     toast('Saved to your history.');
     return 'render';

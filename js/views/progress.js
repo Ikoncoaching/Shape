@@ -3,7 +3,7 @@
 import { db, save, byDay, dayKey, totals, weekStreak, weekCount } from '../store.js';
 import { FOCUS, LEVELS } from '../data/programs.js';
 import { icon } from '../icons.js';
-import { clock, longTime, sheet, closeSheets } from '../ui.js';
+import { clock, longTime, sheet, closeSheets, ask } from '../ui.js';
 import { tint } from './common.js';
 import { entryRows, entryStats } from './done.js';
 
@@ -83,8 +83,8 @@ export const actions = {
   },
   day(el) { openEntries(byDay()[el.dataset.day] || []); },
   entry(el) { openEntries(db.history.filter((h) => String(h.id) === el.dataset.id)); },
-  'delete-entry'(el) {
-    if (!confirm('Delete this workout from your history?')) return;
+  async 'delete-entry'(el) {
+    if (!(await ask('Delete this workout?', 'It will be removed from your history and calendar.', 'Delete', { danger: true }))) return;
     db.history = db.history.filter((h) => String(h.id) !== el.dataset.id);
     save();
     closeSheets();

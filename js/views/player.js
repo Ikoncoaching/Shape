@@ -7,7 +7,7 @@ import { S, workout, item } from '../session.js';
 import { EX } from '../data/exercises.js';
 import { FOCUS, targetLabel } from '../data/programs.js';
 import { icon } from '../icons.js';
-import { clock, sheet, closeSheets, toast, $ } from '../ui.js';
+import { clock, sheet, closeSheets, toast, ask, $ } from '../ui.js';
 import { pic, tint, exTint, musicLink, openHowTo } from './common.js';
 import { keepAwake } from '../device.js';
 import { setSummary } from './done.js';
@@ -27,7 +27,7 @@ function buttons(s, cur) {
 
 export function render() {
   const s = S();
-  if (!s) return `<div class="empty"><h2>No workout in progress</h2><p class="muted">Pick one from the Train tab to get moving.</p><button class="btn primary" data-nav="#/">Choose a workout</button></div>`;
+  if (!s) return `<div class="empty"><h2>No workout in progress</h2><p class="muted">Pick one from the Train tab to get moving.</p><button class="btn primary" data-nav="#train">Choose a workout</button></div>`;
   const w = workout(), cur = item(), resting = s.phase === 'rest';
   const shown = resting ? s.next : s.i; // while resting, preview what is coming
   const it = item(shown), ex = EX[it.ex];
@@ -136,11 +136,11 @@ export function mount(root) {
   const unsub = session.subscribe((ev, entry) => {
     if (ev === 'finish') {
       closeSheets();
-      if (entry) { setSummary(entry); location.replace('#/done'); }
-      else { toast('Workout closed. Nothing was logged.'); location.replace('#/'); }
+      if (entry) { setSummary(entry); location.replace('#done'); }
+      else { toast('Workout closed. Nothing was logged.'); location.replace('#train'); }
       return;
     }
-    if (ev === 'discard') { closeSheets(); location.replace('#/'); return; }
+    if (ev === 'discard') { closeSheets(); location.replace('#train'); return; }
     draw(ev === 'set-done' || ev === 'go' || ev === 'rest-over');
   });
   const timer = setInterval(update, 200);
@@ -156,7 +156,7 @@ export const actions = {
   pause: () => session.pause(),
   resume: () => session.resume(),
   end: () => session.finish(true),
-  discard: () => { if (confirm('Discard this workout? Nothing from it will be saved.')) session.discard(); },
+  discard: async () => { if (await ask('Discard this workout?', 'Nothing from it will be saved.', 'Discard', { danger: true })) session.discard(); },
   list: () => checklist(),
   jump: (el) => { closeSheets(); session.jumpTo(+el.dataset.i); },
   how: () => { const s = S(), it = item(s.phase === 'rest' ? s.next : s.i); openHowTo(it.ex, setLine(it, s.set)); },

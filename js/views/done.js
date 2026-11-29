@@ -39,7 +39,7 @@ const confetti = () => Array.from({ length: 28 }, (_, i) =>
 export function render() {
   if (!summary) {
     const last = db.history[db.history.length - 1];
-    if (!last) return `<div class="empty"><h2>Nothing here yet</h2><button class="btn primary" data-nav="#/">Back to Train</button></div>`;
+    if (!last) return `<div class="empty"><h2>Nothing here yet</h2><button class="btn primary" data-nav="#train">Back to Train</button></div>`;
     setSummary(last);
   }
   const { entry, msg } = summary, st = entryStats(entry), wk = weekCount();
@@ -59,6 +59,6 @@ export function render() {
     <h3 class="sec">What you did</h3>
     <div class="list">${entryRows(entry)}</div>
     <div class="cta-space"></div>
-    <div class="sticky-cta"><button class="btn primary wide" data-nav="#/">Done</button></div>
+    <div class="sticky-cta"><button class="btn primary wide" data-nav="#train">Done</button></div>
   </div>`;
 }

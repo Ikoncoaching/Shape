@@ -33,7 +33,7 @@ function resumeBanner() {
   const w = WORKOUTS[s.workoutId];
   return `<section class="card resume" ${tint(FOCUS[w.focus].color)}>
     <div><p class="eyebrow">Workout in progress</p><b>${w.name}</b><small class="muted"> · ${clock(elapsed())}</small></div>
-    <div class="row gap"><button class="btn ghost sm" data-action="end-session">End</button><button class="btn primary sm" data-nav="#/play">Resume</button></div>
+    <div class="row gap"><button class="btn ghost sm" data-action="end-session">End</button><button class="btn primary sm" data-nav="#play">Resume</button></div>
   </section>`;
 }
 
@@ -50,7 +50,7 @@ export function render() {
   </div>
   <p class="muted center small">${level.blurb}</p>
 
-  <section class="card hero" ${tint(f.color)} data-nav="#/w/${next.id}">
+  <section class="card hero" ${tint(f.color)} data-nav="#w-${next.id}">
     <p class="eyebrow">Next up · ${f.name}</p>
     ${pic(next.hero, 'big')}
     <h2>${next.name}</h2>
@@ -65,7 +65,7 @@ export function render() {
     ${list.map((w, n) => {
       const wf = FOCUS[w.focus], done = doneThisWeek.has(w.id);
       const badge = done ? `<span class="badge done">${icon.check}</span>` : w.id === next.id ? '<span class="badge next">Next</span>' : `<span class="chev">${icon.right}</span>`;
-      return `<button class="ex-row tall" ${tint(wf.color)} data-nav="#/w/${w.id}">
+      return `<button class="ex-row tall" ${tint(wf.color)} data-nav="#w-${w.id}">
         ${pic(w.hero, 'sm')}
         <span class="ex-txt"><small class="c">Workout ${n + 1} · ${wf.name}</small><b>${w.name}</b><small>${wf.areas}</small></span>
         ${badge}
