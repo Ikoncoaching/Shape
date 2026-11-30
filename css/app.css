@@ -138,14 +138,14 @@ input { -webkit-user-select: text; user-select: text; }
 .segs i.cur { box-shadow: 0 0 0 1.5px #000, 0 0 0 2.5px #fff; }
 .segs i.skip { background: repeating-linear-gradient(90deg, #4a4a55 0 3px, transparent 3px 6px); }
 .p-pic { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--c) 15%, transparent), transparent 70%), var(--panel); }
-.p-pic .pic.big { max-width: none; height: clamp(118px, 23dvh, 220px); aspect-ratio: 5 / 4; margin: 0 auto; }
+.p-pic .pic.big { max-width: none; height: clamp(118px, calc((100dvh - var(--safe-t) - var(--safe-b)) * 0.23), 220px); aspect-ratio: 5 / 4; margin: 0 auto; }
 .p-pic .fig { width: 100%; height: 100%; }
 .watch { position: absolute; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 800; background: rgba(0, 0, 0, 0.65); border: 1px solid var(--line); }
 .watch .ic { width: 16px; height: 16px; color: var(--c); }
 .p-title { text-align: center; }
 .p-title h1 { font-size: clamp(23px, 7vw, 30px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
 .p-set { color: #d8d8e2; font-weight: 700; margin-top: 2px; }
-.dial { position: relative; flex: none; width: clamp(132px, 23dvh, 190px); aspect-ratio: 1; margin: 0 auto; }
+.dial { position: relative; flex: none; width: clamp(132px, calc((100dvh - var(--safe-t) - var(--safe-b)) * 0.23), 190px); aspect-ratio: 1; margin: 0 auto; }
 .dial svg { display: block; width: 100%; height: 100%; }
 .dial circle { fill: none; stroke-width: 7; }
 .dial .track { stroke: #20202a; }
@@ -167,6 +167,21 @@ input { -webkit-user-select: text; user-select: text; }
 .p-main .btn.tight { padding: 0 18px; }
 .btn.round { width: 64px; padding: 0; flex: none; }
 .btn.round .ic { width: 26px; height: 26px; }
+@media (max-height: 700px) { .player { gap: 8px; } }
+/* Short screens (iPhone SE 1st gen, Display Zoom): everything on one screen. */
+@media (max-height: 620px) {
+  .player { gap: 6px; }
+  .p-pic .pic.big { height: 96px; }
+  .watch { top: 6px; right: 6px; height: 28px; }
+  .p-title h1 { font-size: 22px; }
+  .p-set { font-size: 14px; margin-top: 0; }
+  .dial { width: 132px; }
+  .dial-in small { font-size: 10px; letter-spacing: 0.08em; }
+  .dial-in b { font-size: 36px; }
+  .dial.count .dial-in b { font-size: 46px; }
+  .dial-in .sub { font-size: 12px; }
+  .coach { min-height: 0; font-size: 15px; }
+}
 @media (max-width: 374px) {
   .p-main .btn.big { min-height: 56px; }
   .p-main .btn.big:not(.round) { padding: 0 14px; font-size: 17px; }
