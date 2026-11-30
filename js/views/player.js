@@ -16,13 +16,14 @@ const R = 52, CIRC = 2 * Math.PI * R;
 
 const setLine = (it, set) => (it.sets > 1 ? `Set ${set} of ${it.sets} · ` : '') + targetLabel(it);
 
+// The big buttons: Pause always comes first, in the same place in every phase.
 function buttons(s, cur) {
-  if (s.phase === 'rest') {
-    return `<div class="row gap"><button class="btn ghost big" data-action="add-rest">+15 sec</button><button class="btn primary big grow" data-action="skip-phase">${icon.skip} Skip rest</button></div>`;
-  }
-  if (s.phase === 'ready' || s.phase === 'switch') return `<button class="btn primary big wide" data-action="skip-phase">${icon.play} Start now</button>`;
-  if (cur.timed) return `<button class="btn ghost big wide" data-action="done">${icon.check} Finish set early</button>`;
-  return `<button class="btn primary big wide" data-action="done">${icon.check} Done${cur.sets > 1 ? ` · set ${s.set}` : ''}</button>`;
+  let main;
+  if (s.phase === 'rest') main = `<button class="btn ghost big tight" data-action="add-rest">+15 sec</button><button class="btn primary big grow" data-action="skip-phase">Skip rest</button>`;
+  else if (s.phase === 'ready' || s.phase === 'switch') main = `<button class="btn primary big grow" data-action="skip-phase">${icon.play} Start now</button>`;
+  else if (cur.timed) main = `<button class="btn ghost big grow" data-action="done">${icon.check} Finish set early</button>`;
+  else main = `<button class="btn primary big grow" data-action="done">${icon.check} Done${cur.sets > 1 ? ` · set ${s.set}` : ''}</button>`;
+  return `<div class="p-main"><button class="btn ghost big round" data-action="pause" aria-label="Pause">${icon.pause}</button>${main}</div>`;
 }
 
 export function render() {
@@ -40,9 +41,9 @@ export function render() {
   const segs = w.items.map((x, i) => `<i class="${i === shown ? 'cur' : ''} ${s.skipped[i] ? 'skip' : ''}" style="--p:${Math.min(1, s.done[i] / x.sets)}"></i>`).join('');
 
   return `
-  <div class="player ${s.phase} ${s.pausedAt ? 'paused' : ''}" ${tint(FOCUS[w.focus].color)}>
+  <div class="player is-${s.phase} ${s.pausedAt ? 'is-paused' : ''}" ${tint(FOCUS[w.focus].color)}>
     <header class="p-top">
-      <div class="row"><button class="icon-btn" data-action="pause" aria-label="Pause">${icon.pause}</button><button class="icon-btn" data-action="cancel" aria-label="Cancel workout">${icon.x}</button></div>
+      <div class="row"><button class="icon-btn" data-action="cancel" aria-label="Cancel workout">${icon.x}</button></div>
       <div class="p-clock"><small>Workout</small><b id="t-total">${clock(session.elapsed())}</b></div>
       <div class="row">${musicLink('', 'icon-btn music')}<button class="icon-btn" data-action="list" aria-label="Workout checklist">${icon.list}</button></div>
     </header>

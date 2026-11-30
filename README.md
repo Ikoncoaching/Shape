@@ -7,8 +7,8 @@ and a sturdy chair.
 - **A full-body system**: every level has four workouts done in rotation
   (Push, Legs, Back & Core, Full Body), so each cycle trains everything.
 - **Two timers**: one for the whole workout and one for the exercise you are on,
-  plus hands-free countdowns for holds and rests. Skip an exercise, repeat it,
-  or go back to the previous one at any time, and go again from the finish
+  plus hands-free countdowns for holds and rests. Pause, skip an exercise,
+  repeat it, or go back to the previous one at any time, and go again from the finish
   screen on the whole workout or a single exercise. A started workout can be
   cancelled (nothing is saved) or finished early (what you did is saved).
 - **Tracking**: a checklist of what you have done during the workout, and a
