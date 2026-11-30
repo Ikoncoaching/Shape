@@ -129,9 +129,9 @@ input { -webkit-user-select: text; user-select: text; }
 .player { display: flex; flex-direction: column; gap: 10px; min-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 24px); }
 .p-top { display: flex; align-items: center; justify-content: space-between; }
 .p-top .row { gap: 8px; }
-.p-clock { display: grid; text-align: center; margin-left: 52px; }
+.p-clock { display: grid; text-align: center; }
 .p-clock small, .dial-in small { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.p-clock b { font-size: 30px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.p-clock b { font-size: clamp(24px, 8vw, 30px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 .segs { display: flex; gap: 3px; }
 .segs i { flex: 1; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--c) calc(var(--p) * 100%), #2a2a33 0); }
 .segs i.cur { box-shadow: 0 0 0 1.5px #000, 0 0 0 2.5px #fff; }

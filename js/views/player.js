@@ -7,8 +7,8 @@ import { S, workout, item } from '../session.js';
 import { EX } from '../data/exercises.js';
 import { FOCUS, targetLabel } from '../data/programs.js';
 import { icon } from '../icons.js';
-import { clock, sheet, closeSheets, toast, ask, $ } from '../ui.js';
-import { pic, tint, exTint, musicLink, openHowTo } from './common.js';
+import { clock, sheet, closeSheets, toast, $ } from '../ui.js';
+import { pic, tint, exTint, musicLink, openHowTo, stopWorkout } from './common.js';
 import { keepAwake } from '../device.js';
 import { setSummary } from './done.js';
 
@@ -42,7 +42,7 @@ export function render() {
   return `
   <div class="player ${s.phase} ${s.pausedAt ? 'paused' : ''}" ${tint(FOCUS[w.focus].color)}>
     <header class="p-top">
-      <button class="icon-btn" data-action="pause" aria-label="Pause">${icon.pause}</button>
+      <div class="row"><button class="icon-btn" data-action="pause" aria-label="Pause">${icon.pause}</button><button class="icon-btn" data-action="cancel" aria-label="Cancel workout">${icon.x}</button></div>
       <div class="p-clock"><small>Workout</small><b id="t-total">${clock(session.elapsed())}</b></div>
       <div class="row">${musicLink('', 'icon-btn music')}<button class="icon-btn" data-action="list" aria-label="Workout checklist">${icon.list}</button></div>
     </header>
@@ -89,7 +89,7 @@ export function render() {
         <p class="muted">Both timers are stopped at ${clock(session.elapsed())}.</p>
         <button class="btn primary big wide" data-action="resume">${icon.play} Resume</button>
         <button class="btn ghost wide" data-action="end">Finish now and save</button>
-        <button class="link danger" data-action="discard">Discard this workout</button>
+        <button class="link danger" data-action="cancel">Cancel workout</button>
       </div>
     </div>` : ''}
   </div>`;
@@ -164,7 +164,13 @@ export const actions = {
   pause: () => session.pause(),
   resume: () => session.resume(),
   end: () => session.finish(true),
-  discard: async () => { if (await ask('Discard this workout?', 'Nothing from it will be saved.', 'Discard', { danger: true })) session.discard(); },
+  // Both timers wait while you decide, and carry on if you keep going.
+  async cancel() {
+    if (!S()) return;
+    const running = !S().pausedAt;
+    if (running) session.pause();
+    if (!(await stopWorkout('cancel')) && running && S()) session.resume();
+  },
   list: () => checklist(),
   jump: (el) => { closeSheets(); session.jumpTo(+el.dataset.i); },
   how: () => { const s = S(), it = item(s.phase === 'rest' ? s.next : s.i); openHowTo(it.ex, setLine(it, s.set)); },

@@ -3,9 +3,10 @@
 import { EX } from '../data/exercises.js';
 import { CAT_COLOR, CAT_NAME } from '../data/programs.js';
 import { figureSVG, mountAnim } from '../figure.js';
-import { sheet } from '../ui.js';
+import { sheet, choose, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import { spotifyTarget } from '../device.js';
+import * as session from '../session.js';
 
 export const tint = (color) => `style="--c:var(--${color})"`;
 export const exTint = (exId) => tint(CAT_COLOR[EX[exId]?.cat] || 'lime');
@@ -41,6 +42,32 @@ export function openHowTo(exId, note = '') {
     { onClose: () => stop() },
   );
   stop = mountAnim(document.getElementById('howto-stage'), ex.anim);
+}
+
+// Stopping a workout before the end always goes through this one question.
+// `intent` is what was tapped: 'cancel' (the ✕ on the workout screen) or 'end'
+// (the card on the Train tab). Cancelling saves nothing; saving is only offered
+// when there is something to save. Resolves 'cancel' or 'save' once that has
+// been done, or null when the workout carries on.
+export async function stopWorkout(intent = 'cancel') {
+  if (!session.S()) return null;
+  const n = session.unsavedSets(), again = session.goingAgain();
+  const title = again ? 'Cancel going again?' : 'Cancel this workout?';
+  const cancel = { key: 'cancel', label: again ? 'Cancel going again' : 'Cancel workout', cls: 'danger' };
+  const save = { key: 'save', label: 'Finish now and save', cls: intent === 'end' ? 'primary' : 'ghost' };
+  const done = `You have done ${n} ${again ? 'more ' : ''}set${n === 1 ? '' : 's'} ${again ? 'since you came back' : 'so far'}.`;
+  const kept = again ? ' The workout you finished earlier stays saved either way.' : '';
+  let choice;
+  if (!n) choice = await choose(title, again ? 'The workout you finished earlier stays saved, just as it was.' : 'No sets are logged yet. You can start it again whenever you like.', [cancel], 'Keep going');
+  else if (intent === 'end') choice = await choose('End this workout?', `${done} Finish now to save that work to your history, or cancel to leave it out.${kept}`, [save, cancel], 'Keep going');
+  else choice = await choose(title, `${done} Cancelling does not save that work. To keep it, finish now instead.${kept}`, [cancel, save], 'Keep going');
+  if (!choice || !session.S()) return null;
+  if (choice === 'save') session.finish(true);
+  else {
+    session.discard();
+    toast(again ? 'Cancelled. Your finished workout is still saved.' : 'Workout cancelled.');
+  }
+  return choice;
 }
 
 // Opens Spotify (a real link, so iOS treats it as a user tap).

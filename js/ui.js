@@ -53,20 +53,26 @@ export function sheet(html, { onClose, cls = '' } = {}) {
   return close;
 }
 
-// In-app yes/no question. Resolves true only when the action button is tapped.
-export function ask(title, text, okLabel, { danger = false } = {}) {
+// In-app question with one or more answers: options are { key, label, cls }.
+// Resolves the key of the button that was tapped, or null when the sheet is
+// closed any other way (the `dismiss` button, or a tap outside it).
+export function choose(title, text, options, dismiss = 'Cancel') {
   return new Promise((resolve) => {
-    let answer = false;
+    let answer = null;
     const close = sheet(
       `<h2>${title}</h2><p class="muted">${text}</p>
-       <button class="btn ${danger ? 'danger' : 'primary'} wide" data-answer>${okLabel}</button>
-       <button class="btn ghost wide" data-close>Cancel</button>`,
+       ${options.map((o) => `<button class="btn ${o.cls || 'ghost'} wide" data-answer="${o.key}">${o.label}</button>`).join('')}
+       <button class="btn ghost wide" data-close>${dismiss}</button>`,
       { onClose: () => resolve(answer) },
     );
     const wraps = $$('.sheet-wrap');
-    $('[data-answer]', wraps[wraps.length - 1]).addEventListener('click', () => { answer = true; close(); });
+    $$('[data-answer]', wraps[wraps.length - 1]).forEach((b) => b.addEventListener('click', () => { answer = b.dataset.answer; close(); }));
   });
 }
+
+// In-app yes/no question. Resolves true only when the action button is tapped.
+export const ask = (title, text, okLabel, { danger = false } = {}) =>
+  choose(title, text, [{ key: 'ok', label: okLabel, cls: danger ? 'danger' : 'primary' }]).then((a) => a === 'ok');
 
 export const closeSheets = () => $$('.sheet-wrap').forEach((w) => w.close());
 

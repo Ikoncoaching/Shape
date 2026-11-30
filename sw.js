@@ -2,7 +2,7 @@
 // Files are served from the cache straight away and refreshed in the
 // background, so an update shows up the second time the app is opened.
 // Bump VERSION when files are added or removed.
-const VERSION = 'shape-v5';
+const VERSION = 'shape-v6';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/figure.css',

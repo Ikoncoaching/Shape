@@ -37,6 +37,15 @@ export function progress() {
   const s = S(), items = workout().items;
   return { done: items.reduce((a, it, i) => a + Math.min(s.done[i], it.sets), 0), total: items.reduce((a, it) => a + it.sets, 0) };
 }
+// The saved record this session was reopened from (see reopen), if it is still there.
+const reopenedFrom = () => { const s = S(); return s.reopened ? db.history.find((h) => h.id === s.startedAt) : undefined; };
+export const goingAgain = () => !!reopenedFrom();
+// Sets done in this session that are not in the history yet: what cancelling
+// would lose. When going again, only the sets added since then count.
+export function unsavedSets() {
+  const s = S(), saved = reopenedFrom();
+  return s.done.reduce((a, n, i) => a + n - (saved?.items[i]?.done ?? 0), 0);
+}
 
 // ---- internals --------------------------------------------------------------
 
@@ -269,6 +278,7 @@ export function reopen(entry, i) {
   emit('start');
 }
 
+// Cancel the workout: close the session without writing anything to the history.
 export function discard() {
   db.session = null;
   emit('discard');

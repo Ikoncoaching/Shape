@@ -1,12 +1,11 @@
 // app.js — routing, the tab bar, and one click handler for the whole app.
 
 import { db, save } from './store.js';
-import * as session from './session.js';
 import { watchSpotifyLaunch, spotifyTarget, unlockSound } from './device.js';
 import { WORKOUTS } from './data/programs.js';
-import { sheet, closeSheets, toast, ask, $ } from './ui.js';
+import { sheet, closeSheets, toast, $ } from './ui.js';
 import { icon } from './icons.js';
-import { openHowTo } from './views/common.js';
+import { openHowTo, stopWorkout } from './views/common.js';
 import * as home from './views/home.js';
 import * as workout from './views/workout.js';
 import * as player from './views/player.js';
@@ -72,11 +71,11 @@ const globalActions = {
         <button class="btn ghost wide" data-close>Close</button>`);
     });
   },
+  // The "Workout in progress" card: save what is done, or cancel the workout.
   async 'end-session'() {
-    if (!(await ask('End this workout?', 'What you have done so far will be saved to your history.', 'End and save'))) return;
-    session.finish(true);
-    toast('Saved to your history.');
-    return 'render';
+    const choice = await stopWorkout('end');
+    if (choice === 'save') toast('Saved to your history.');
+    return choice ? 'render' : undefined;
   },
 };
 
